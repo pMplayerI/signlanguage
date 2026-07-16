@@ -1,0 +1,25 @@
+# Codex workspace metadata
+.agents/
+.codex/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and credentials
+.env
+.env.*
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated runtime files
+app/static/audio.mp3
+
+# Ultralytics output
+runs/
