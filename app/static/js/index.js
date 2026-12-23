@@ -57,6 +57,10 @@ $(document).ready(function(){
             console.log("loi file audio dang tao lai file - loi do modelApi")
         }
     })
+    socket.on('audio_failed',function(){
+        $(".main .webcam .thong_bao_phat_thanh p").html("Chưa đọc được đoạn này, bạn thử lại sau nhé!")
+        socket.emit("debug_ok_","yes")
+    })
     socket.on('get_deley_time',function(text){
         $(".main .webcam .webcam__contro .model__contro p").html("Detect: "+text)
     })

@@ -1,5 +1,7 @@
 from flask import Flask,session,render_template,request
 from flask_socketio import SocketIO
+import os
+import secrets
 import index
 import cv2
 import base64
@@ -8,7 +10,7 @@ import time
 
 app = Flask(__name__,template_folder="view")
 # conect socketIO
-app.config['SECRET_KEY'] = 'secret!'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 socketio = SocketIO(app, async_mode='threading', manage_session=False)
 debug_ok = True
 m = ''
@@ -21,8 +23,11 @@ def create_img_api(key):
         global debug_ok
         m=''
         check=True
-        link_model = "./app/model/best.pt"
-        model = YOLO(link_model)
+        # The OpenVINO copy answers about 1.6 times faster on a CPU. README.md says how to make it.
+        link_model = "./app/model/best_openvino_model"
+        if not os.path.isdir(link_model):
+            link_model = "./app/model/best.pt"
+        model = YOLO(link_model, task="detect")
         curentime = time.time()
         time_step = time.time()
         time_num = 3
@@ -82,12 +87,14 @@ def debug_ok_(text):
         debug_ok=True
 @socketio.on('phat_thanh')
 def phatthanh(text):
-    index.create_sound(text)
-    socketio.emit("audio_complete",text)
+    if index.create_sound(text):
+        socketio.emit("audio_complete",text)
+    else:
+        socketio.emit("audio_failed",text)
 @socketio.on('end_task')
 def end_task(text):
     global m
     m=''
 if __name__ == '__main__':
-    app.run(debug=True,host="0.0.0.0",port=6969)
-    socketio.run(app,host='0.0.0.0', port=9696)
+    # The Werkzeug debugger lets anyone who can open the page run code, so it stays off.
+    socketio.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "6969")))

@@ -23,3 +23,6 @@ app/static/audio.mp3
 
 # Ultralytics output
 runs/
+
+# Made by the export command in README.md
+app/model/best_openvino_model/
