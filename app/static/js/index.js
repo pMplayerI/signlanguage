@@ -16,7 +16,7 @@ $(document).ready(function(){
         $(".main .webcam .thong_bao_phat_thanh p").html("")
     })
     socket.on('get_img',function(img){
-        $(".main .webcam .webcam__show .img").html("<img src=data:image/png;base64,"+img+">")
+        $(".main .webcam .webcam__show .img").html("<img alt='Hình từ camera' src=data:image/png;base64,"+img+">")
     })
     socket.on('get_not_img',function(text_){
         $(".main .webcam .webcam__show .img").html("<p>"+text_+"</p>")
@@ -40,7 +40,7 @@ $(document).ready(function(){
         $(".main .webcam .webcam__text .text p").html(text)
     })
     socket.on('audio_complete',function(text){
-        $(".main .webcam .phat_thanh").html("<audio id=myAudio "+" controls "+"src=/static/audio.mp3 "+"></audio>");
+        $(".main .webcam .phat_thanh").html("<audio id=myAudio aria-label='Âm thanh của câu vừa ghép' "+" controls "+"src=/static/audio.mp3 "+"></audio>");
         console.log("da tao xong am thanh")
         var x = document.getElementById("myAudio");
         try{

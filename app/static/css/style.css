@@ -2,6 +2,14 @@ body {
   background-color: rgba(0, 0, 0, 0.76);
 }
 
+.visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .main {
   max-width: 1440px;
   width: 100%;

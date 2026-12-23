@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +8,11 @@
     <script src="{{ url_for('static',filename='js/index.js') }}"></script>
     <link rel="stylesheet" href="../static/css/reset_css.css">
     <link rel="stylesheet" href="../static/css/style.css">
-    <title>Document</title>
+    <title>Nhận diện ngôn ngữ ký hiệu</title>
 </head>
 <body>
-    <div class="main">
+    <main class="main">
+        <h1 class="visually_hidden">Nhận diện ngôn ngữ ký hiệu</h1>
         <div class="webcam">
             <div class="webcam__btn">
                 <div class="webcam__btn_1">
@@ -22,7 +23,7 @@
                 </div>
             </div>
             <div class="webcam__contro">
-                <div class="cam__contro">
+                <div class="cam__contro" role="status">
                     <p>Camera: OFF</p>
                 </div>
                 <div class="model__contro">
@@ -35,16 +36,16 @@
                 </div>
             </div>
             <div class="webcam__text">
-                <div class="text">
+                <div class="text" aria-live="polite">
                    <p></p>
                 </div>
             </div>
-            <div class="thong_bao_phat_thanh">
+            <div class="thong_bao_phat_thanh" role="status">
                 <p style="color: white;"></p>
             </div>
             <div class="phat_thanh" style="visibility:hidden;">
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>
