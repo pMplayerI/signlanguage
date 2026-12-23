@@ -87,10 +87,10 @@ Trên Windows:
 
 ### 2. Cài thư viện
 
-Repository hiện chưa có file dependency cố định. Cài các gói ứng dụng bằng lệnh:
+Các gói ứng dụng nằm trong `requirements.txt`:
 
 ```bash
-pip install flask flask-socketio opencv-python ultralytics requests ipython
+pip install -r requirements.txt
 ```
 
 Nếu cần chạy các công cụ thu thập dữ liệu trong `codes/`:
@@ -98,6 +98,15 @@ Nếu cần chạy các công cụ thu thập dữ liệu trong `codes/`:
 ```bash
 pip install mediapipe
 ```
+
+### Chạy nhanh hơn trên CPU (nên làm)
+
+```bash
+pip install openvino
+yolo export model=app/model/best.pt format=openvino imgsz=640
+```
+
+Lệnh tạo thư mục `app/model/best_openvino_model`. Có thư mục này thì ứng dụng tự dùng, không có thì dùng `best.pt`. Đo trên máy ảo 4 vCPU Xeon 2,1 GHz không GPU, 200 ảnh 640x640, chỉ tính bước chạy model: trung vị từ 41 ms còn 26 ms, kết quả trùng với bản gốc. Bộ xử lý máy chủ có AMX thì tự tính bằng số 16 bit, còn 12 ms, nhưng 1 trong 200 ảnh ra ký hiệu khác bản gốc.
 
 ### 3. Cấu hình Hugging Face
 
